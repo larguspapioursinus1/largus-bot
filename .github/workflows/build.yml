@@ -1,0 +1,21 @@
+name: Build Largus
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "8.11.1" }
+      # The same signing key each time, so that an update installs over the old app and keeps its data.
+      - uses: actions/cache@v4
+        with: { path: ~/.android/debug.keystore, key: largus-signing-key-1 }
+      - run: gradle --no-daemon testDebugUnitTest lintDebug assembleDebug
+      - run: cp app/build/outputs/apk/debug/app-debug.apk Largus.apk
+      - run: gh release create "v0.1.${{ github.run_number }}" Largus.apk --title "Largus 0.1.${{ github.run_number }}" --notes "Install Largus.apk on an Android 13 or later phone."
+        env: { GH_TOKEN: "${{ github.token }}" }

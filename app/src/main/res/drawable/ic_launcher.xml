@@ -1,0 +1,4 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item><shape android:shape="oval"><solid android:color="#FF0B4A52" /><size android:width="96dp" android:height="96dp" /></shape></item>
+    <item android:width="52dp" android:height="52dp" android:gravity="center" android:drawable="@drawable/ic_bell" />
+</layer-list>

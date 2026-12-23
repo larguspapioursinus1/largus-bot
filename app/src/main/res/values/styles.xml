@@ -1,0 +1,5 @@
+<resources>
+    <style name="Largus" parent="android:Theme.Material.NoActionBar"><item name="android:colorAccent">#FFD3C9</item><item name="android:windowBackground">@color/petrol</item><item name="android:statusBarColor">@color/petrol</item><item name="android:navigationBarColor">@color/petrol</item></style>
+    <style name="Clear" parent="android:Theme.Translucent.NoTitleBar" />
+    <color name="petrol">#0B4A52</color>
+</resources>
